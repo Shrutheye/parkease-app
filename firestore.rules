@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      // Only the user themselves can update their profile.
+      allow create, update: if isAuthenticated() && isOwner(userId);
+      allow delete: if false; // Soft deletes only 
+    }
+
+    match /parking_spots/{spotId} {
+      // Anyone logged in can view parking spots for discovery
+      allow read: if isAuthenticated();
+      // Only the owner of the spot can create/update it
+      allow create: if isAuthenticated() && isOwner(request.resource.data.ownerId);
+      allow update: if isAuthenticated() && isOwner(resource.data.ownerId);
+      allow delete: if false;
+    }
+
+    match /bookings/{bookingId} {
+      // Driver or owner can read the booking
+      allow read: if isAuthenticated() && (
+        isOwner(resource.data.driverId) || isOwner(resource.data.ownerId)
+      );
+      
+      // Drivers can create bookings for themselves
+      allow create: if isAuthenticated() && isOwner(request.resource.data.driverId);
+      
+      // Drivers can cancel/modify, owners can update status
+      allow update: if isAuthenticated() && (
+        isOwner(resource.data.driverId) || isOwner(resource.data.ownerId)
+      );
+      
+      allow delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      // Anyone logged in can read reviews
+      allow read: if isAuthenticated();
+      
+      // Only the author can create or edit their review
+      allow create, update: if isAuthenticated() && isOwner(request.resource.data.authorId);
+      
+      allow delete: if false;
+    }
+  }
+}

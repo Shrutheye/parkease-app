@@ -1,0 +1,134 @@
+Analyzing parkease-app...                                       
+
+warning • The declaration '_handleLogin' isn't referenced • lib/features/auth/presentation/pages/login_page.dart:58:16 • unused_element
+  error • The name '_handleLogin' is already defined • lib/features/auth/presentation/pages/login_page.dart:286:8 • duplicate_definition
+  error • The method 'login' isn't defined for the type 'AuthProvider' • lib/features/auth/presentation/pages/login_page.dart:288:36 • undefined_method
+  error • The name 'dispose' is already defined • lib/features/auth/presentation/pages/login_page.dart:296:8 • duplicate_definition
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:8:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:11:8 • prefer_relative_imports
+  error • The getter 'color' isn't defined for the type 'BookingStatus' • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:127:41 • undefined_getter
+  error • The getter 'displayName' isn't defined for the type 'BookingStatus' • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:131:34 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'BookingStatus' • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:132:58 • undefined_getter
+  error • The getter 'value' isn't defined for the type 'BookingStatus' • lib/features/driver/my_bookings/presentation/pages/my_bookings_page.dart:172:30 • undefined_getter
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:2:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:3:8 • prefer_relative_imports
+warning • Duplicate import • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:3:8 • duplicate_import
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:10:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:13:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:14:8 • prefer_relative_imports
+   info • Unnecessary use of double quotes • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:100:31 • prefer_single_quotes
+warning • The left operand can't be null, so the right operand is never executed • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:114:40 • dead_null_aware_expression
+  error • The getter 'title' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:158:44 • undefined_getter
+  error • The getter 'city' isn't defined for the type 'String' • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:160:55 • undefined_getter
+  error • The getter 'state' isn't defined for the type 'String' • lib/features/driver/spot_search/presentation/pages/create_booking_page.dart:160:84 • undefined_getter
+warning • Duplicate import • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:5:8 • duplicate_import
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:12:8 • prefer_relative_imports
+  error • The getter 'location' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:86:29 • undefined_getter
+  error • The getter 'location' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:86:53 • undefined_getter
+  error • The getter 'spotType' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:90:23 • undefined_getter
+   info • Use 'const' with the constructor to improve performance • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:175:14 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:176:16 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:176:60 • prefer_const_constructors
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:208:33 • undefined_getter
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:210:54 • undefined_getter
+  error • The getter 'title' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:221:33 • undefined_getter
+  error • The getter 'city' isn't defined for the type 'String' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:223:41 • undefined_getter
+  error • The getter 'spotType' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:314:25 • undefined_getter
+  error • The getter 'averageRating' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:322:28 • undefined_getter
+  error • The getter 'totalReviews' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:323:29 • undefined_getter
+  error • The getter 'title' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:327:21 • undefined_getter
+  error • The argument type 'String?' can't be assigned to the parameter type 'String'.  • lib/features/driver/spot_search/presentation/pages/spot_search_page.dart:329:16 • argument_type_not_assignable
+   info • Use relative imports for files in the 'lib' directory • lib/features/driver/spot_search/presentation/providers/spot_search_provider.dart:9:8 • prefer_relative_imports
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/driver/spot_search/presentation/providers/spot_search_provider.dart:84:39 • undefined_getter
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:8:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:9:8 • prefer_relative_imports
+   info • Use 'const' with the constructor to improve performance • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:126:26 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:127:28 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:129:30 • prefer_const_constructors
+  error • The getter 'color' isn't defined for the type 'BookingStatus' • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:212:41 • undefined_getter
+  error • The getter 'displayName' isn't defined for the type 'BookingStatus' • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:216:34 • undefined_getter
+  error • The getter 'color' isn't defined for the type 'BookingStatus' • lib/features/owner/dashboard/presentation/pages/owner_dashboard_page.dart:217:58 • undefined_getter
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/earnings/presentation/pages/earnings_page.dart:9:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/earnings/presentation/pages/earnings_page.dart:10:8 • prefer_relative_imports
+  error • The getter 'value' isn't defined for the type 'BookingStatus' • lib/features/owner/earnings/presentation/pages/earnings_page.dart:44:27 • undefined_getter
+  error • The getter 'value' isn't defined for the type 'BookingStatus' • lib/features/owner/earnings/presentation/pages/earnings_page.dart:44:57 • undefined_getter
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/spot_management/presentation/pages/add_spot_page.dart:10:8 • prefer_relative_imports
+  error • The method 'SpotAddress' isn't defined for the type '_AddSpotPageState' • lib/features/owner/spot_management/presentation/pages/add_spot_page.dart:108:16 • undefined_method
+  error • The named parameter 'monthlyRate' isn't defined • lib/features/owner/spot_management/presentation/pages/add_spot_page.dart:118:9 • undefined_named_parameter
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/owner/spot_management/presentation/pages/add_spot_page.dart:362:7 • deprecated_member_use
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:8:8 • prefer_relative_imports
+  error • The getter 'title' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:38:64 • undefined_getter
+  error • The getter 'monthlyRate' isn't defined for the type 'SpotPricing' • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:42:79 • undefined_getter
+  error • The getter 'spotType' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:44:33 • undefined_getter
+  error • The getter 'vehicleTypes' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:45:47 • undefined_getter
+  error • The getter 'amenities' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:46:48 • undefined_getter
+  error • The named parameter 'monthlyRate' isn't defined • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:89:9 • undefined_named_parameter
+   info • 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre • lib/features/owner/spot_management/presentation/pages/edit_spot_page.dart:217:7 • deprecated_member_use
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:10:8 • prefer_relative_imports
+   info • Use 'const' with the constructor to improve performance • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:48:20 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:49:22 • prefer_const_constructors
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:159:33 • undefined_getter
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:161:54 • undefined_getter
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:166:31 • undefined_getter
+  error • The getter 'title' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:182:36 • undefined_getter
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:195:43 • undefined_getter
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:199:36 • undefined_getter
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:203:45 • undefined_getter
+  error • The getter 'city' isn't defined for the type 'String' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:211:38 • undefined_getter
+  error • The getter 'spotType' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:229:37 • undefined_getter
+  error • The getter 'spotType' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:232:34 • undefined_getter
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:249:47 • undefined_getter
+  error • The getter 'isActive' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:251:97 • undefined_getter
+   info • 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:253:35 • deprecated_member_use
+  error • The getter 'images' isn't defined for the type 'ParkingSpotModel' • lib/features/owner/spot_management/presentation/pages/my_spots_page.dart:314:74 • undefined_getter
+   info • Use relative imports for files in the 'lib' directory • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:12:8 • prefer_relative_imports
+  error • Undefined class 'SpotAddress' • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:34:14 • undefined_class
+  error • The named parameter 'isAvailable' is required, but there's no corresponding argument • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:64:20 • missing_required_argument
+  error • The named parameter 'latitude' is required, but there's no corresponding argument • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:64:20 • missing_required_argument
+  error • The named parameter 'longitude' is required, but there's no corresponding argument • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:64:20 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:64:20 • missing_required_argument
+  error • The named parameter 'photos' is required, but there's no corresponding argument • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:64:20 • missing_required_argument
+  error • The named parameter 'title' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:67:9 • undefined_named_parameter
+  error • The named parameter 'images' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:69:9 • undefined_named_parameter
+  error • The named parameter 'spotType' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:70:9 • undefined_named_parameter
+  error • The named parameter 'vehicleTypes' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:71:9 • undefined_named_parameter
+  error • The named parameter 'location' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:72:9 • undefined_named_parameter
+  error • The method 'SpotLocation' isn't defined for the type 'SpotProvider' • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:72:19 • undefined_method
+  error • The named parameter 'isActive' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:80:9 • undefined_named_parameter
+  error • The named parameter 'status' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:81:9 • undefined_named_parameter
+  error • The named parameter 'availabilitySchedule' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:82:9 • undefined_named_parameter
+  error • The named parameter 'amenities' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:83:9 • undefined_named_parameter
+  error • The named parameter 'updatedAt' isn't defined • lib/features/owner/spot_management/presentation/providers/spot_provider.dart:85:9 • undefined_named_parameter
+   info • Use 'const' with the constructor to improve performance • lib/features/profile/presentation/pages/profile_page.dart:484:11 • prefer_const_constructors
+   info • Use 'const' with the constructor to improve performance • lib/features/profile/presentation/pages/profile_page.dart:485:20 • prefer_const_constructors
+warning • Unused import: '../../../../shared/models/user_model.dart' • lib/features/profile/presentation/providers/profile_provider.dart:9:8 • unused_import
+  error • Target of URI doesn't exist: 'features/driver/my_bookings/presentation/providers/payment_provider.dart' • lib/main.dart:13:8 • uri_does_not_exist
+  error • The function 'PaymentProvider' isn't defined • lib/main.dart:64:47 • undefined_function
+   info • Use relative imports for files in the 'lib' directory • lib/shared/providers/booking_provider.dart:9:8 • prefer_relative_imports
+   info • Use relative imports for files in the 'lib' directory • lib/shared/providers/booking_provider.dart:10:8 • prefer_relative_imports
+  error • The named parameter 'spotName' is required, but there's no corresponding argument • lib/shared/providers/booking_provider.dart:67:23 • missing_required_argument
+  error • The name 'BookingStatus' is defined in the libraries 'package:parkease_app/core/enums/booking_status.dart' and 'package:parkease_app/shared/models/booking_model.dart' • lib/shared/providers/booking_provider.dart:74:17 • ambiguous_import
+  error • The named parameter 'updatedAt' isn't defined • lib/shared/providers/booking_provider.dart:77:9 • undefined_named_parameter
+   info • Unnecessary use of double quotes • lib/shared/providers/payment_provider.dart:98:54 • prefer_single_quotes
+   info • Unnecessary use of double quotes • lib/shared/providers/payment_provider.dart:113:20 • prefer_single_quotes
+   info • Unnecessary use of double quotes • lib/shared/providers/payment_provider.dart:114:39 • prefer_single_quotes
+   info • Unnecessary use of double quotes • lib/shared/providers/payment_provider.dart:118:18 • prefer_single_quotes
+  error • The named parameter 'isAvailable' is required, but there's no corresponding argument • test/models/parking_spot_model_test.dart:10:21 • missing_required_argument
+  error • The named parameter 'latitude' is required, but there's no corresponding argument • test/models/parking_spot_model_test.dart:10:21 • missing_required_argument
+  error • The named parameter 'longitude' is required, but there's no corresponding argument • test/models/parking_spot_model_test.dart:10:21 • missing_required_argument
+  error • The named parameter 'name' is required, but there's no corresponding argument • test/models/parking_spot_model_test.dart:10:21 • missing_required_argument
+  error • The named parameter 'photos' is required, but there's no corresponding argument • test/models/parking_spot_model_test.dart:10:21 • missing_required_argument
+  error • The named parameter 'title' isn't defined • test/models/parking_spot_model_test.dart:13:9 • undefined_named_parameter
+  error • The named parameter 'images' isn't defined • test/models/parking_spot_model_test.dart:15:9 • undefined_named_parameter
+  error • The named parameter 'spotType' isn't defined • test/models/parking_spot_model_test.dart:16:9 • undefined_named_parameter
+  error • The named parameter 'vehicleTypes' isn't defined • test/models/parking_spot_model_test.dart:17:9 • undefined_named_parameter
+  error • The named parameter 'location' isn't defined • test/models/parking_spot_model_test.dart:18:9 • undefined_named_parameter
+  error • The name 'SpotLocation' isn't a class • test/models/parking_spot_model_test.dart:18:25 • creation_with_non_type
+  error • The name 'SpotAddress' isn't a class • test/models/parking_spot_model_test.dart:24:24 • creation_with_non_type
+  error • The constructor being called isn't a const constructor • test/models/parking_spot_model_test.dart:31:18 • const_with_non_const
+  error • The named parameter 'isActive' isn't defined • test/models/parking_spot_model_test.dart:32:9 • undefined_named_parameter
+  error • The named parameter 'status' isn't defined • test/models/parking_spot_model_test.dart:33:9 • undefined_named_parameter
+  error • The named parameter 'availabilitySchedule' isn't defined • test/models/parking_spot_model_test.dart:34:9 • undefined_named_parameter
+  error • The named parameter 'amenities' isn't defined • test/models/parking_spot_model_test.dart:35:9 • undefined_named_parameter
+
+130 issues found. (ran in 2.4s)
