@@ -150,7 +150,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
-                  validator: Validators.email,
+                  validator: Validators.emailOrPhone,
                   decoration: const InputDecoration(
                     labelText: AppStrings.email,
                     prefixIcon: Icon(Icons.email_outlined),

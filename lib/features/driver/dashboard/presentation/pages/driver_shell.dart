@@ -16,7 +16,8 @@ class DriverShell extends StatelessWidget {
     if (location.startsWith(RouteNames.driverDashboardPath)) return 0;
     if (location.startsWith(RouteNames.driverSearchPath)) return 1;
     if (location.startsWith(RouteNames.driverBookingsPath)) return 2;
-    if (location.startsWith(RouteNames.driverProfilePath)) return 3;
+    if (location.startsWith(RouteNames.ownerDashboardPath) || location.startsWith(RouteNames.ownerSpotsPath)) return 3;
+    if (location.startsWith(RouteNames.driverProfilePath)) return 4;
     return 0;
   }
 
@@ -29,6 +30,8 @@ class DriverShell extends StatelessWidget {
       case 2:
         context.go(RouteNames.driverBookingsPath);
       case 3:
+        context.go(RouteNames.ownerDashboardPath);
+      case 4:
         context.go(RouteNames.driverProfilePath);
     }
   }
@@ -65,6 +68,11 @@ class DriverShell extends StatelessWidget {
               icon: Icon(Icons.receipt_long_outlined),
               selectedIcon: Icon(Icons.receipt_long_rounded, color: AppColors.primary),
               label: 'Bookings',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.car_rental_outlined),
+              selectedIcon: Icon(Icons.directions_car_rounded, color: AppColors.primary),
+              label: 'Rent',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline_rounded),

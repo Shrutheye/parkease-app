@@ -181,7 +181,7 @@ class _LoginPageState extends State<LoginPage>
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      validator: Validators.email,
+                      validator: Validators.emailOrPhone,
                       decoration: const InputDecoration(
                         labelText: AppStrings.email,
                         prefixIcon: Icon(Icons.email_outlined),
@@ -282,21 +282,5 @@ class _LoginPageState extends State<LoginPage>
       ),
     );
   }
-
-  void _handleLogin() {
-    if (_formKey.currentState?.validate() ?? false) {
-      context.read<AuthProvider>().login(
-            _emailController.text.trim(),
-            _passwordController.text,
-          );
-    }
-  }
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    _animController.dispose();
-    super.dispose();
-  }
 }
+

@@ -10,7 +10,7 @@ import 'app.dart';
 import 'features/auth/presentation/providers/auth_provider.dart';
 import 'features/owner/spot_management/presentation/providers/spot_provider.dart';
 import 'features/driver/spot_search/presentation/providers/spot_search_provider.dart';
-import 'features/driver/my_bookings/presentation/providers/payment_provider.dart';
+import 'shared/providers/payment_provider.dart';
 import 'features/profile/presentation/providers/profile_provider.dart';
 import 'shared/providers/booking_provider.dart';
 import 'core/services/notification_service.dart';

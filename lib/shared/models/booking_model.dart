@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
-enum BookingStatus { pending, confirmed, active, completed, cancelled }
+import '../../core/enums/booking_status.dart';
 
 class BookingModel {
   final String id;
@@ -14,6 +13,7 @@ class BookingModel {
   final BookingStatus status;
   final String? paymentId;
   final DateTime createdAt;
+  final DateTime updatedAt;
 
   BookingModel({
     required this.id,
@@ -27,6 +27,7 @@ class BookingModel {
     required this.status,
     this.paymentId,
     required this.createdAt,
+    required this.updatedAt,
   });
 
   factory BookingModel.fromFirestore(DocumentSnapshot doc) {
@@ -40,12 +41,10 @@ class BookingModel {
       startTime: (data['startTime'] as Timestamp).toDate(),
       endTime: (data['endTime'] as Timestamp).toDate(),
       totalAmount: (data['totalAmount'] ?? 0).toDouble(),
-      status: BookingStatus.values.firstWhere(
-        (e) => e.name == (data['status'] ?? 'pending'),
-        orElse: () => BookingStatus.pending,
-      ),
+      status: BookingStatus.fromString(data['status'] ?? 'pending'),
       paymentId: data['paymentId'],
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      updatedAt: (data['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
   }
 
@@ -58,9 +57,40 @@ class BookingModel {
       'startTime': Timestamp.fromDate(startTime),
       'endTime': Timestamp.fromDate(endTime),
       'totalAmount': totalAmount,
-      'status': status.name,
+      'status': status.value,
       'paymentId': paymentId,
       'createdAt': Timestamp.fromDate(createdAt),
+      'updatedAt': Timestamp.fromDate(updatedAt),
     };
+  }
+
+  BookingModel copyWith({
+    String? id,
+    String? driverId,
+    String? ownerId,
+    String? spotId,
+    String? spotName,
+    DateTime? startTime,
+    DateTime? endTime,
+    double? totalAmount,
+    BookingStatus? status,
+    String? paymentId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return BookingModel(
+      id: id ?? this.id,
+      driverId: driverId ?? this.driverId,
+      ownerId: ownerId ?? this.ownerId,
+      spotId: spotId ?? this.spotId,
+      spotName: spotName ?? this.spotName,
+      startTime: startTime ?? this.startTime,
+      endTime: endTime ?? this.endTime,
+      totalAmount: totalAmount ?? this.totalAmount,
+      status: status ?? this.status,
+      paymentId: paymentId ?? this.paymentId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
   }
 }

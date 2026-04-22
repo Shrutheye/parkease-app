@@ -6,8 +6,8 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../features/auth/presentation/providers/auth_provider.dart';
-import 'package:parkease_app/shared/models/booking_model.dart';
-import 'package:parkease_app/shared/providers/booking_provider.dart';
+import '../../../../../shared/models/booking_model.dart';
+import '../../../../../shared/providers/booking_provider.dart';
 
 /// Owner's earnings dashboard page.
 class EarningsPage extends StatelessWidget {
@@ -43,7 +43,8 @@ class EarningsPage extends StatelessWidget {
              // Normally 'completed' means fully paid.
              if (b.status.value == 'active' || b.status.value == 'completed') {
                 if (b.createdAt.month == now.month && b.createdAt.year == now.year) {
-                   totalEarnings += b.totalAmount;
+                   // Calculate 60% of total amount as Owner's cut (40% Platform Fee)
+                   totalEarnings += (b.totalAmount * 0.60);
                 }
                 recentTransactions.add(b);
              }
@@ -169,11 +170,11 @@ class EarningsPage extends StatelessWidget {
                                     ],
                                  ),
                                  Text(
-                                    '+ ₹${tx.totalAmount.toStringAsFixed(0)}',
+                                    '+ ₹${(tx.totalAmount * 0.60).toStringAsFixed(0)}',
                                     style: const TextStyle(
-                                       color: AppColors.success,
-                                       fontWeight: FontWeight.w700,
                                        fontSize: 16,
+                                       fontWeight: FontWeight.bold,
+                                       color: AppColors.success,
                                     ),
                                  ),
                               ],

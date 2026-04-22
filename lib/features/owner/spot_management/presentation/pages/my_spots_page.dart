@@ -7,7 +7,7 @@ import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../app/router/route_names.dart';
 import '../../../../auth/presentation/providers/auth_provider.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../providers/spot_provider.dart';
 
 /// Owner's parking spots list page showing real-time updates.
@@ -208,7 +208,7 @@ class _SpotCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        spot.address.city, // simplified for now
+                        spot.location.address.city, // simplified for now
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.textSecondary,
@@ -226,10 +226,10 @@ class _SpotCard extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
-                          Icon(spot.spotType.icon, size: 14, color: AppColors.textTertiary),
+                          const Icon(Icons.local_parking, size: 14, color: AppColors.textTertiary),
                           const SizedBox(width: 4),
                           Text(
-                            spot.spotType.displayName,
+                            spot.spotType,
                             style: const TextStyle(
                               fontSize: 12,
                               color: AppColors.textTertiary,
@@ -250,7 +250,7 @@ class _SpotCard extends StatelessWidget {
                                   onChanged: (val) {
                                     context.read<SpotProvider>().toggleSpotStatus(spot.id, spot.isActive);
                                   },
-                                  activeColor: AppColors.primary,
+                                  activeThumbColor: AppColors.primary,
                                 ),
                               ),
                               const SizedBox(width: 8),

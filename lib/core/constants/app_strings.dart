@@ -10,7 +10,7 @@ class AppStrings {
   static const String login = 'Log In';
   static const String register = 'Create Account';
   static const String logout = 'Log Out';
-  static const String email = 'Email Address';
+  static const String email = 'Email / Phone Number';
   static const String password = 'Password';
   static const String confirmPassword = 'Confirm Password';
   static const String fullName = 'Full Name';

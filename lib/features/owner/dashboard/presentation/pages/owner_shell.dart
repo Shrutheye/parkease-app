@@ -16,7 +16,8 @@ class OwnerShell extends StatelessWidget {
     if (location.startsWith(RouteNames.ownerDashboardPath)) return 0;
     if (location.startsWith(RouteNames.ownerSpotsPath)) return 1;
     if (location.startsWith(RouteNames.ownerEarningsPath)) return 2;
-    if (location.startsWith(RouteNames.ownerProfilePath)) return 3;
+    if (location.startsWith(RouteNames.driverDashboardPath) || location.startsWith(RouteNames.driverSearchPath)) return 3;
+    if (location.startsWith(RouteNames.ownerProfilePath)) return 4;
     return 0;
   }
 
@@ -29,6 +30,8 @@ class OwnerShell extends StatelessWidget {
       case 2:
         context.go(RouteNames.ownerEarningsPath);
       case 3:
+        context.go(RouteNames.driverDashboardPath);
+      case 4:
         context.go(RouteNames.ownerProfilePath);
     }
   }
@@ -65,6 +68,11 @@ class OwnerShell extends StatelessWidget {
               icon: Icon(Icons.account_balance_wallet_outlined),
               selectedIcon: Icon(Icons.account_balance_wallet_rounded, color: AppColors.primary),
               label: 'Earnings',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.drive_eta_outlined),
+              selectedIcon: Icon(Icons.drive_eta_rounded, color: AppColors.primary),
+              label: 'Drive',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline_rounded),

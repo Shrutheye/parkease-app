@@ -16,6 +16,23 @@ class Validators {
     return null;
   }
 
+  /// Validates either an email format or an Indian phone number format.
+  static String? emailOrPhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Email or Phone Number is required';
+    }
+    
+    final cleaned = value.replaceAll(RegExp(r'[\s\-\(\)]'), '');
+    final phoneRegex = RegExp(r'^(\+91)?[6-9]\d{9}$');
+    final emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+
+    if (phoneRegex.hasMatch(cleaned) || emailRegex.hasMatch(value.trim())) {
+      return null;
+    }
+    
+    return 'Please enter a valid email address or phone number';
+  }
+
   /// Validates password strength.
   static String? password(String? value) {
     if (value == null || value.isEmpty) {

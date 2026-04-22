@@ -5,10 +5,10 @@ import 'package:intl/intl.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/constants/app_strings.dart';
-import 'package:parkease_app/shared/models/booking_model.dart';
+import '../../../../../shared/models/booking_model.dart';
 import '../../../../../shared/widgets/custom_button.dart';
 import '../../../../auth/presentation/providers/auth_provider.dart';
-import 'package:parkease_app/shared/providers/booking_provider.dart';
+import '../../../../../shared/providers/booking_provider.dart';
 import '../../../../profile/presentation/providers/profile_provider.dart';
 
 class MyBookingsPage extends StatelessWidget {

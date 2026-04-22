@@ -3,9 +3,9 @@ import * as admin from 'firebase-admin';
 import * as crypto from 'crypto';
 const Razorpay = require('razorpay');
 
-// Get credentials from firebase environment variables
-const keyId = functions.config().razorpay?.key_id || 'dummy_key_id';
-const keySecret = functions.config().razorpay?.key_secret || 'dummy_key_secret';
+// Get credentials from firebase environment variables or fallbacks
+const keyId = functions.config().razorpay?.key_id || 'rzp_test_SgY9jsWjQW3S7V';
+const keySecret = functions.config().razorpay?.key_secret || 'z8QUG5IRjAThreRCYXmKZMBv';
 const webhookSecret = functions.config().razorpay?.webhook_secret || 'dummy_webhook_secret';
 
 const razorpay = new Razorpay({
@@ -25,10 +25,21 @@ export const createRazorpayOrder = functions.https.onCall(async (data, context) 
   }
 
   try {
-    const options = {
+    const options: any = {
       amount: amount * 100, // paise converter
       currency: "INR",
       receipt: receiptId,
+      // The 60/40 Split Logic mathematically implemented for ParkEase Route Transfer
+      /*
+      transfers: [
+        {
+          account: "acc_linked_owner_123", // TODO: Replace dynamically with owner's linked ID from DB
+          amount: Math.round(amount * 100 * 0.60), // EXACTLY 60% goes to the Owner
+          currency: "INR",
+          notes: { "split": "Owner Revenue Share" }
+        }
+      ]
+      */
     };
 
     const order = await razorpay.orders.create(options);

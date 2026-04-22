@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:parkease_app/core/constants.dart';
-import 'package:parkease_app/core/constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import '../../../../../main.dart' show kDemoMode;
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../../../../../shared/widgets/custom_button.dart';
 import '../../../../auth/presentation/providers/auth_provider.dart';
-import 'package:parkease_app/shared/providers/booking_provider.dart';
-import 'package:parkease_app/shared/providers/payment_provider.dart';
+import '../../../../../shared/providers/booking_provider.dart';
+import '../../../../../shared/providers/payment_provider.dart';
 
 class CreateBookingPage extends StatefulWidget {
   final ParkingSpotModel spot;
@@ -97,7 +96,7 @@ class _CreateBookingPageState extends State<CreateBookingPage> {
       // For this demo, let's assume we fetch the latest pending booking or the ID is returned.
       // Since bookingProvider.createBooking only returns bool, we will use a dummy ID just to trigger the Razorpay flow
       // In a real app we'd return the actual booking ID.
-      String dummyBookingId = "bkg_${DateTime.now().millisecondsSinceEpoch}";
+      String dummyBookingId = 'bkg_${DateTime.now().millisecondsSinceEpoch}';
 
       paymentProvider.onPaymentSuccessCallback = (paymentId) {
          _navigateSuccess();
@@ -111,7 +110,7 @@ class _CreateBookingPageState extends State<CreateBookingPage> {
         bookingId: dummyBookingId,
         amount: amount,
         userContact: '9999999999',
-        userEmail: driverUser.email ?? 'driver@example.com',
+        userEmail: driverUser.email,
       );
     }
   }
@@ -157,7 +156,7 @@ class _CreateBookingPageState extends State<CreateBookingPage> {
                         children: [
                           Text(widget.spot.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                           const SizedBox(height: 8),
-                          Text('${widget.spot.address.city}, ${widget.spot.address.state}', style: const TextStyle(color: AppColors.textSecondary)),
+                          Text('${widget.spot.location.address.city}, ${widget.spot.location.address.state}', style: const TextStyle(color: AppColors.textSecondary)),
                           const SizedBox(height: 12),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

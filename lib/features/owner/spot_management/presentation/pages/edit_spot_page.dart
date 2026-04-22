@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../core/enums/spot_status.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../../../../../shared/widgets/custom_button.dart';
 import '../providers/spot_provider.dart';
 
@@ -23,9 +23,7 @@ class _EditSpotPageState extends State<EditSpotPage> {
   // Controllers
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
-  late TextEditingController _hourlyPriceController;
-  late TextEditingController _dailyPriceController;
-  late TextEditingController _monthlyPriceController;
+
   
   // Selections
   late SpotType _selectedType;
@@ -37,11 +35,9 @@ class _EditSpotPageState extends State<EditSpotPage> {
     super.initState();
     _titleController = TextEditingController(text: widget.spot.title);
     _descriptionController = TextEditingController(text: widget.spot.description);
-    _hourlyPriceController = TextEditingController(text: widget.spot.pricing.hourlyRate.toStringAsFixed(0));
-    _dailyPriceController = TextEditingController(text: widget.spot.pricing.dailyRate?.toStringAsFixed(0) ?? '');
-    _monthlyPriceController = TextEditingController(text: widget.spot.pricing.monthlyRate?.toStringAsFixed(0) ?? '');
+
     
-    _selectedType = widget.spot.spotType;
+    _selectedType = SpotType.values.firstWhere((e) => e.name == widget.spot.spotType, orElse: () => SpotType.uncovered);
     _selectedVehicles = List.from(widget.spot.vehicleTypes);
     _selectedAmenities = List.from(widget.spot.amenities);
   }
@@ -81,12 +77,12 @@ class _EditSpotPageState extends State<EditSpotPage> {
       existingSpot: widget.spot,
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim(),
-      spotType: _selectedType,
+      spotType: _selectedType.name,
       vehicleTypes: _selectedVehicles,
-      pricing: SpotPricing(
-        hourlyRate: double.tryParse(_hourlyPriceController.text) ?? 10.0,
-        dailyRate: double.tryParse(_dailyPriceController.text),
-        monthlyRate: double.tryParse(_monthlyPriceController.text),
+      pricing: const SpotPricing(
+        hourlyRate: 100.0,
+        dailyRate: 800.0,
+        weeklyRate: 4500.0,
       ),
       amenities: _selectedAmenities,
     );
@@ -100,9 +96,7 @@ class _EditSpotPageState extends State<EditSpotPage> {
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
-    _hourlyPriceController.dispose();
-    _dailyPriceController.dispose();
-    _monthlyPriceController.dispose();
+
     super.dispose();
   }
 
@@ -147,31 +141,31 @@ class _EditSpotPageState extends State<EditSpotPage> {
 
                       const SizedBox(height: AppSizes.p32),
                       _buildSectionTitle('Pricing (₹)'),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              controller: _hourlyPriceController,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(labelText: 'Hourly Rate *'),
-                              validator: (v) => v == null || v.isEmpty ? 'Required' : null,
-                            ),
+                      Card(
+                        elevation: 0,
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        child: const Padding(
+                          padding: EdgeInsets.all(AppSizes.p16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Standard Platform Earnings',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                              ),
+                              SizedBox(height: 8),
+                              Text('• Hourly charge: ₹100 / hour'),
+                              Text('• Daily charge: ₹800 / day'),
+                              Text('• Weekly charge: ₹4,500 / week'),
+                              SizedBox(height: 8),
+                              Text(
+                                'Note: To guarantee consistency, ParkEase manages standard pricing platform-wide.',
+                                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                              )
+                            ],
                           ),
-                          const SizedBox(width: AppSizes.p16),
-                          Expanded(
-                            child: TextFormField(
-                              controller: _dailyPriceController,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(labelText: 'Daily (Optional)'),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSizes.p16),
-                      TextFormField(
-                        controller: _monthlyPriceController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Monthly Rate (Optional)'),
+                        ),
                       ),
 
                       const SizedBox(height: AppSizes.p32),
@@ -214,7 +208,7 @@ class _EditSpotPageState extends State<EditSpotPage> {
 
   Widget _buildSpotTypeDropdown() {
     return DropdownButtonFormField<SpotType>(
-      value: _selectedType,
+      initialValue: _selectedType,
       decoration: const InputDecoration(labelText: 'Spot Type'),
       items: SpotType.values.map((type) {
         return DropdownMenuItem(

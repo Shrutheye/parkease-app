@@ -2,14 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../providers/spot_search_provider.dart';
 
 class SpotSearchPage extends StatefulWidget {
@@ -87,7 +86,7 @@ class _SpotSearchPageState extends State<SpotSearchPage> {
       onTap: () => _showSpotDetails(spot),
       infoWindow: InfoWindow(
         title: '₹${spot.pricing.hourlyRate.toStringAsFixed(0)}/hr',
-        snippet: spot.spotType.displayName,
+        snippet: spot.spotType,
       ),
     )).toSet();
 
@@ -220,7 +219,7 @@ class _SpotSearchPageState extends State<SpotSearchPage> {
                     children: [
                       Text(spot.title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
                       const SizedBox(height: 4),
-                      Text(spot.address.city, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                      Text(spot.location.address.city, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                       const SizedBox(height: 4),
                       Text('₹${spot.pricing.hourlyRate.toStringAsFixed(0)}/hr', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                     ],
@@ -311,7 +310,7 @@ class _SpotDetailsSheet extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('₹${spot.pricing.hourlyRate.toStringAsFixed(0)} / hr', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primary)),
-              Icon(spot.spotType.icon, color: AppColors.textSecondary),
+              const Icon(Icons.local_parking, color: AppColors.textSecondary),
             ],
           ),
           const SizedBox(height: AppSizes.p16),
@@ -326,7 +325,7 @@ class _SpotDetailsSheet extends StatelessWidget {
           const SizedBox(height: AppSizes.p12),
           Text(spot.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
-          Text(spot.description, style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
+          Text(spot.description ?? '', style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
           const SizedBox(height: AppSizes.p24),
           SizedBox(
             width: double.infinity,

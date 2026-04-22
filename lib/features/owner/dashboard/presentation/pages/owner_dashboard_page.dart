@@ -5,8 +5,8 @@ import 'package:intl/intl.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
 import '../../../../../features/auth/presentation/providers/auth_provider.dart';
-import 'package:parkease_app/shared/models/booking_model.dart';
-import 'package:parkease_app/shared/providers/booking_provider.dart';
+import '../../../../../shared/models/booking_model.dart';
+import '../../../../../shared/providers/booking_provider.dart';
 
 /// Owner dashboard showing overview stats and recent activity.
 class OwnerDashboardPage extends StatelessWidget {

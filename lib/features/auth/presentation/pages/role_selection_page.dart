@@ -95,6 +95,25 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                 onTap: () => setState(() => _selectedRole = UserRole.driver),
               ),
 
+              const SizedBox(height: AppSizes.p16),
+
+              // ── Enterprise Card (Coming Soon) ──
+              Opacity(
+                opacity: 0.6,
+                child: _RoleCard(
+                  role: UserRole.organization,
+                  title: 'Enterprise Portal',
+                  description: 'Corporate accounts & bulk parking subscriptions (Coming Soon)',
+                  icon: Icons.business_rounded,
+                  isSelected: _selectedRole == UserRole.organization,
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Enterprise Portal is coming soon!')),
+                    );
+                  },
+                ),
+              ),
+
               const Spacer(),
 
               // ── Continue Button ──

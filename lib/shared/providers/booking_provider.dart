@@ -6,12 +6,12 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/constants/firebase_constants.dart';
 import '../../../core/enums/booking_status.dart';
-import 'package:parkease_app/shared/models/booking_model.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../models/booking_model.dart';
+import '../models/parking_spot_model.dart';
 import '../../../main.dart' show kDemoMode;
 
 class BookingProvider extends ChangeNotifier {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
 
   bool _isLoading = false;
   String? _error;
@@ -69,6 +69,7 @@ class BookingProvider extends ChangeNotifier {
         driverId: driverId,
         ownerId: spot.ownerId,
         spotId: spot.id,
+        spotName: spot.title,
         startTime: startTime,
         endTime: endTime,
         status: BookingStatus.confirmed, // Auto confirming for demo

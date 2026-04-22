@@ -2,6 +2,7 @@
 enum UserRole {
   owner('owner'),
   driver('driver'),
+  organization('organization'),
   both('both');
 
   const UserRole(this.value);
@@ -23,6 +24,8 @@ enum UserRole {
         return 'Parking Owner';
       case UserRole.driver:
         return 'Driver';
+      case UserRole.organization:
+        return 'Enterprise / Organization';
       case UserRole.both:
         return 'Owner & Driver';
     }

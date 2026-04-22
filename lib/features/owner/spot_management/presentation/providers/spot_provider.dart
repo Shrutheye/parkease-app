@@ -4,18 +4,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:geoflutterfire_plus/geoflutterfire_plus.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../../core/constants/firebase_constants.dart';
-import '../../../../../core/enums/spot_status.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../../../../../main.dart' show kDemoMode;
 
 /// Provides logic for adding and fetching spots for an owner
 class SpotProvider extends ChangeNotifier {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final FirebaseStorage _storage = FirebaseStorage.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
+  FirebaseStorage get _storage => FirebaseStorage.instance;
   
   bool _isLoading = false;
   String? _error;
@@ -27,7 +25,7 @@ class SpotProvider extends ChangeNotifier {
     required String ownerId,
     required String title,
     required String description,
-    required SpotType spotType,
+    required String spotType,
     required List<String> vehicleTypes,
     required double latitude,
     required double longitude,
@@ -57,9 +55,6 @@ class SpotProvider extends ChangeNotifier {
         imageUrls.add(url);
       }
 
-      // Generate Geohash
-      final geoFirePoint = GeoFirePoint(GeoPoint(latitude, longitude));
-
       // Create Model
       final spot = ParkingSpotModel(
         id: spotId,
@@ -70,17 +65,17 @@ class SpotProvider extends ChangeNotifier {
         spotType: spotType,
         vehicleTypes: vehicleTypes,
         location: SpotLocation(
-          geopoint: geoFirePoint.geopoint,
-          geohash: geoFirePoint.geohash,
+          address: address,
           latitude: latitude,
           longitude: longitude,
         ),
-        address: address,
         pricing: pricing,
         isActive: true,
-        status: SpotStatus.available,
+        status: 'available',
         availabilitySchedule: {},
         amenities: amenities,
+        averageRating: 0.0,
+        totalReviews: 0,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
@@ -175,7 +170,7 @@ class SpotProvider extends ChangeNotifier {
     required ParkingSpotModel existingSpot,
     required String title,
     required String description,
-    required SpotType spotType,
+    required String spotType,
     required List<String> vehicleTypes,
     required SpotPricing pricing,
     required List<String> amenities,
@@ -196,7 +191,7 @@ class SpotProvider extends ChangeNotifier {
           .update({
         'title': title,
         'description': description,
-        'spotType': spotType.value,
+        'spotType': spotType,
         'vehicleTypes': vehicleTypes,
         'pricing': pricing.toMap(),
         'amenities': amenities,

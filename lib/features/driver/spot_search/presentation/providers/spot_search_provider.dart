@@ -6,12 +6,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geoflutterfire_plus/geoflutterfire_plus.dart';
 
 import '../../../../../core/constants/firebase_constants.dart';
-import 'package:parkease_app/shared/models/parking_spot_model.dart';
+import '../../../../../shared/models/parking_spot_model.dart';
 import '../../../../../main.dart' show kDemoMode;
 
 /// Provides real-time spatial queries for parking spots
 class SpotSearchProvider extends ChangeNotifier {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
   
   List<ParkingSpotModel> _spots = [];
   bool _isLoading = false;

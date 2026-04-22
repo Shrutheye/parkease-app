@@ -6,11 +6,10 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../core/constants/firebase_constants.dart';
 import '../../../../shared/models/review_model.dart';
-import '../../../../shared/models/user_model.dart';
 import '../../../../main.dart' show kDemoMode;
 
 class ProfileProvider extends ChangeNotifier {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
 
   bool _isLoading = false;
   String? _error;

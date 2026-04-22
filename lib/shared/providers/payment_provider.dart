@@ -9,7 +9,7 @@ import '../../../../../main.dart' show kDemoMode;
 
 /// Manages Razorpay UI instantiation, Cloud Function invocation, and verifies signatures securely
 class PaymentProvider extends ChangeNotifier {
-  final FirebaseFunctions _functions = FirebaseFunctions.instance;
+  FirebaseFunctions get _functions => FirebaseFunctions.instance;
   late Razorpay _razorpay;
 
   bool _isLoading = false;
@@ -48,9 +48,17 @@ class PaymentProvider extends ChangeNotifier {
     _currentBookingId = bookingId;
 
     if (kDemoMode) {
-      await Future.delayed(const Duration(seconds: 2));
-      _setLoading(false);
-      onPaymentSuccessCallback?.call('demo_payment_id_123');
+      // In demo mode without Firebase, we skip server-side Order creation
+      // and launch the Razorpay UI directly in sandbox mode!
+      var options = {
+        'key': 'rzp_test_SgY9jsWjQW3S7V', 
+        'amount': amount * 100,
+        'name': 'ParkEase (Test Mode)',
+        'description': 'Booking $bookingId',
+        'prefill': {'contact': userContact, 'email': userEmail},
+      };
+      
+      _razorpay.open(options);
       return;
     }
 
@@ -66,7 +74,7 @@ class PaymentProvider extends ChangeNotifier {
 
       // 2. Open Razorpay Checkout Window
       var options = {
-        'key': 'rzp_test_YOUR_KEY', // NEVER put key_secret here! Client key only.
+        'key': 'rzp_test_SgY9jsWjQW3S7V', // Configured Test Key
         'amount': amount * 100, // paise converter
         'name': 'ParkEase',
         'description': 'Booking $bookingId',
@@ -95,7 +103,14 @@ class PaymentProvider extends ChangeNotifier {
 
   Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) async {
     try {
-      if (_currentBookingId == null) throw Exception("Booking context lost");
+      if (_currentBookingId == null) throw Exception('Booking context lost');
+
+      if (kDemoMode) {
+        // Skip backend signature validation in demo mode since we bypassed order creation
+        _setLoading(false);
+        onPaymentSuccessCallback?.call(response.paymentId ?? 'demo_payment_123');
+        return;
+      }
 
       // 3. Inform server to verify and finalize matching constraints
       final HttpsCallable callable = _functions.httpsCallable(FirebaseConstants.verifyPaymentFn);
@@ -110,12 +125,12 @@ class PaymentProvider extends ChangeNotifier {
       if (res.data['status'] == 'success') {
          onPaymentSuccessCallback?.call(response.paymentId ?? '');
       } else {
-         _setError("Payment signature mismatch!");
-         onPaymentErrorCallback?.call("Validation Failed");
+         _setError('Payment signature mismatch!');
+         onPaymentErrorCallback?.call('Validation Failed');
       }
     } catch(e) {
        log('Verification failed: $e', name: 'PaymentProvider');
-       _setError("Verification Failed");
+       _setError('Verification Failed');
        onPaymentErrorCallback?.call(e.toString());
     } finally {
        _setLoading(false);
