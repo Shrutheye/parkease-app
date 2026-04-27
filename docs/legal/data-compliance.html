@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data & Compliance — ParkEase</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #14141f;
+      --card: #1a1a2e;
+      --border: #1e1e2e;
+      --text: #e0e0e8;
+      --muted: #8888a0;
+      --accent: #e17055;
+      --accent-light: #fab1a0;
+      --green: #00b894;
+      --blue: #74b9ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #e17055 0%, #6c2e1a 100%);
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .hero p { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+    .container { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+    h2 {
+      font-size: 1.25rem; font-weight: 600; color: var(--accent-light);
+      margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 20px 0 8px; color: var(--text); }
+    p, li { font-size: 0.93rem; color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block; background: rgba(225,112,85,0.12); color: var(--accent-light);
+      padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.88rem;
+    }
+    thead th {
+      background: var(--card);
+      color: var(--text);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+    tbody td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    tbody tr:hover { background: rgba(108,92,231,0.04); }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .status-yes { background: rgba(0,184,148,0.15); color: #00b894; }
+    .status-no { background: rgba(214,48,49,0.15); color: #d63031; }
+    .status-na { background: rgba(136,136,160,0.15); color: #8888a0; }
+    .info-box {
+      background: rgba(116,185,255,0.08);
+      border-left: 3px solid var(--blue);
+      padding: 16px; border-radius: 8px; margin: 16px 0;
+    }
+    .info-box p { color: var(--blue); font-size: 0.88rem; margin: 0; }
+    .effective { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🔒 Data & Compliance</h1>
+  <p>Transparency about how ParkEase collects, processes, and protects your data.</p>
+</div>
+
+<div class="container">
+  <span class="badge">Last Updated: April 27, 2026</span>
+
+  <h2>1. Data Collection Summary</h2>
+  <p>The following table summarizes all data types collected by ParkEase, their purpose, and whether they are shared with third parties:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Purpose</th>
+        <th>Shared</th>
+        <th>Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Name & Email</td>
+        <td>Account identification & communication</td>
+        <td><span class="status-badge status-no">No</span></td>
+        <td><span class="status-badge status-yes">Yes</span></td>
+      </tr>
+      <tr>
+        <td>Phone Number</td>
+        <td>Account verification & booking notifications</td>
+        <td><span class="status-badge status-no">No</span></td>
+        <td><span class="status-badge status-yes">Yes</span></td>
+      </tr>
+      <tr>
+        <td>Precise Location</td>
+        <td>Displaying nearby parking spots on map</td>
+        <td><span class="status-badge status-yes">Google Maps</span></td>
+        <td><span class="status-badge status-yes">Yes</span></td>
+      </tr>
+      <tr>
+        <td>Vehicle Details</td>
+        <td>Booking verification & spot compatibility</td>
+        <td><span class="status-badge status-yes">Spot Owners</span></td>
+        <td><span class="status-badge status-yes">Yes</span></td>
+      </tr>
+      <tr>
+        <td>Payment Info</td>
+        <td>Processing booking payments</td>
+        <td><span class="status-badge status-yes">Razorpay</span></td>
+        <td><span class="status-badge status-yes">Yes</span></td>
+      </tr>
+      <tr>
+        <td>Bank Details (Owners)</td>
+        <td>Processing owner payouts</td>
+        <td><span class="status-badge status-yes">Razorpay</span></td>
+        <td><span class="status-badge status-yes">Yes*</span></td>
+      </tr>
+      <tr>
+        <td>Device ID & FCM Token</td>
+        <td>Push notifications delivery</td>
+        <td><span class="status-badge status-yes">Firebase</span></td>
+        <td><span class="status-badge status-no">No</span></td>
+      </tr>
+      <tr>
+        <td>Crash Logs</td>
+        <td>App stability improvement</td>
+        <td><span class="status-badge status-yes">Firebase</span></td>
+        <td><span class="status-badge status-na">Auto</span></td>
+      </tr>
+      <tr>
+        <td>Usage Analytics</td>
+        <td>Feature improvement & UX optimization</td>
+        <td><span class="status-badge status-no">No</span></td>
+        <td><span class="status-badge status-na">Auto</span></td>
+      </tr>
+      <tr>
+        <td>Photos (Spot Images)</td>
+        <td>Spot listing display</td>
+        <td><span class="status-badge status-yes">All Users</span></td>
+        <td><span class="status-badge status-yes">Yes*</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><em>*Required only for Spot Owners</em></p>
+
+  <h2>2. Apple App Tracking Transparency</h2>
+  <div class="info-box">
+    <p>ℹ️ ParkEase does <strong>NOT</strong> track users across other companies' apps or websites. We do not use IDFA or any advertising identifiers.</p>
+  </div>
+  <p>ParkEase does not participate in cross-app tracking. We do not:</p>
+  <ul>
+    <li>Display third-party advertisements.</li>
+    <li>Share data with advertising networks or data brokers.</li>
+    <li>Use the Identifier for Advertisers (IDFA).</li>
+    <li>Employ fingerprinting or other tracking techniques.</li>
+  </ul>
+
+  <h2>3. App Privacy Nutrition Labels (Apple)</h2>
+  <p>For Apple's App Store privacy labels, here is our declaration:</p>
+
+  <h3>Data Used to Track You</h3>
+  <p>None — ParkEase does not track users across other apps or websites.</p>
+
+  <h3>Data Linked to You</h3>
+  <ul>
+    <li>Contact Info (Name, Email, Phone Number)</li>
+    <li>Location (Precise Location)</li>
+    <li>Financial Info (Payment Info, Bank Details)</li>
+    <li>User Content (Photos, Reviews)</li>
+    <li>Identifiers (User ID, Device ID)</li>
+  </ul>
+
+  <h3>Data Not Linked to You</h3>
+  <ul>
+    <li>Diagnostics (Crash Data, Performance Data)</li>
+    <li>Usage Data (App Interactions)</li>
+  </ul>
+
+  <h2>4. Third-Party SDKs & Services</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>SDK / Service</th>
+        <th>Purpose</th>
+        <th>Data Accessed</th>
+        <th>Privacy Policy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Firebase Auth</td>
+        <td>User authentication</td>
+        <td>Email, phone, user ID</td>
+        <td><a href="https://firebase.google.com/support/privacy" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>Cloud Firestore</td>
+        <td>Database storage</td>
+        <td>All user & booking data</td>
+        <td><a href="https://firebase.google.com/support/privacy" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>Firebase Storage</td>
+        <td>Image hosting</td>
+        <td>Spot photos</td>
+        <td><a href="https://firebase.google.com/support/privacy" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>Firebase Cloud Messaging</td>
+        <td>Push notifications</td>
+        <td>FCM token, device info</td>
+        <td><a href="https://firebase.google.com/support/privacy" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>Google Maps SDK</td>
+        <td>Map display & geocoding</td>
+        <td>Location coordinates</td>
+        <td><a href="https://policies.google.com/privacy" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>Razorpay</td>
+        <td>Payment processing</td>
+        <td>Payment card, UPI, bank info</td>
+        <td><a href="https://razorpay.com/privacy/" target="_blank">Link</a></td>
+      </tr>
+      <tr>
+        <td>GeoFlutterFire</td>
+        <td>Proximity search</td>
+        <td>Location geohashes</td>
+        <td>Open-source (no data collection)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Data Security Measures</h2>
+  <ul>
+    <li><strong>Encryption in Transit:</strong> All network traffic uses TLS 1.2+ encryption.</li>
+    <li><strong>Encryption at Rest:</strong> Firebase encrypts all stored data at rest using AES-256.</li>
+    <li><strong>Access Control:</strong> Firestore Security Rules enforce row-level access control — users can only read/write their own data.</li>
+    <li><strong>Authentication:</strong> Firebase Auth with secure token-based sessions.</li>
+    <li><strong>PCI Compliance:</strong> Payment processing delegated to Razorpay (PCI-DSS Level 1 certified). No card data touches our servers.</li>
+    <li><strong>Minimal Data Collection:</strong> We only collect data necessary for app functionality.</li>
+  </ul>
+
+  <h2>6. GDPR Compliance (EU Users)</h2>
+  <ul>
+    <li><strong>Legal Basis:</strong> We process data based on consent (account creation), contract performance (booking services), and legitimate interests (app improvement).</li>
+    <li><strong>Data Controller:</strong> ParkEase Technologies, Bangalore, India.</li>
+    <li><strong>DPO Contact:</strong> <a href="mailto:privacy@parkease.app">privacy@parkease.app</a></li>
+    <li><strong>International Transfers:</strong> Data may be transferred to Google servers outside the EU under Google's Standard Contractual Clauses.</li>
+    <li><strong>Data Subject Rights:</strong> Access, rectification, erasure, restriction, portability, and objection — exercisable via email to our DPO.</li>
+  </ul>
+
+  <h2>7. CCPA Compliance (California Users)</h2>
+  <ul>
+    <li>We do not sell personal information to third parties.</li>
+    <li>California residents have the right to know, delete, and opt-out.</li>
+    <li>To exercise CCPA rights, email <a href="mailto:privacy@parkease.app">privacy@parkease.app</a> with subject "CCPA Request."</li>
+  </ul>
+
+  <h2>8. Indian IT Act Compliance</h2>
+  <ul>
+    <li>ParkEase complies with the Information Technology Act, 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011.</li>
+    <li>Sensitive personal data (financial info) is collected with explicit consent and protected with reasonable security practices.</li>
+    <li>Grievance Officer: <a href="mailto:grievance@parkease.app">grievance@parkease.app</a></li>
+  </ul>
+
+  <h2>9. Data Retention Schedule</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Data Type</th>
+        <th>Retention Period</th>
+        <th>After Deletion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Account Data</td>
+        <td>Duration of active account</td>
+        <td>Deleted within 30 days</td>
+      </tr>
+      <tr>
+        <td>Booking Records</td>
+        <td>3 years (financial compliance)</td>
+        <td>Anonymized after 3 years</td>
+      </tr>
+      <tr>
+        <td>Payment Records</td>
+        <td>7 years (tax compliance)</td>
+        <td>Anonymized after 7 years</td>
+      </tr>
+      <tr>
+        <td>Location Data</td>
+        <td>Session-only (not stored)</td>
+        <td>N/A</td>
+      </tr>
+      <tr>
+        <td>Crash Logs</td>
+        <td>90 days</td>
+        <td>Auto-deleted</td>
+      </tr>
+      <tr>
+        <td>Backups</td>
+        <td>90 days after account deletion</td>
+        <td>Purged from backups</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>10. Contact for Data Requests</h2>
+  <p>For any data-related requests (access, export, deletion), contact:</p>
+  <ul>
+    <li><strong>Data Protection Officer:</strong> <a href="mailto:privacy@parkease.app">privacy@parkease.app</a></li>
+    <li><strong>Grievance Officer:</strong> <a href="mailto:grievance@parkease.app">grievance@parkease.app</a></li>
+    <li><strong>Response Time:</strong> We will respond within 30 days of receiving your request.</li>
+  </ul>
+
+  <p class="effective">Effective Date: April 27, 2026 · ParkEase Technologies</p>
+</div>
+
+</body>
+</html>

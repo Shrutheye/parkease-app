@@ -7,7 +7,7 @@ import 'package:geoflutterfire_plus/geoflutterfire_plus.dart';
 
 import '../../../../../core/constants/firebase_constants.dart';
 import '../../../../../shared/models/parking_spot_model.dart';
-import '../../../../../main.dart' show kDemoMode;
+import '../../../../../core/config/env.dart';
 
 /// Provides real-time spatial queries for parking spots
 class SpotSearchProvider extends ChangeNotifier {

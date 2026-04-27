@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — ParkEase</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --bg: #0a0a0f;
+      --surface: #14141f;
+      --card: #1a1a2e;
+      --border: #1e1e2e;
+      --text: #e0e0e8;
+      --muted: #8888a0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --green: #00b894;
+      --blue: #0984e3;
+      --orange: #fdcb6e;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #6c5ce7 0%, #0984e3 50%, #00b894 100%);
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .hero p { color: rgba(255,255,255,0.8); font-size: 1rem; max-width: 480px; margin: 0 auto; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* Quick Contact Cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .contact-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .contact-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .contact-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .contact-card a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .contact-card a:hover { background: #5a4bd1; }
+
+    /* FAQ Section */
+    h2 {
+      font-size: 1.4rem; font-weight: 700; color: var(--text);
+      margin: 48px 0 20px; text-align: center;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: rgba(108,92,231,0.08); }
+    .faq-question .arrow { transition: transform 0.3s; font-size: 1.2rem; color: var(--muted); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      padding: 0 20px;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 20px 18px;
+    }
+    .faq-item.open .arrow { transform: rotate(180deg); }
+    .faq-answer p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Response Times */
+    .response-info {
+      background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(0,184,148,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .response-info h3 { font-size: 1.1rem; margin-bottom: 16px; }
+    .response-badges {
+      display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    .response-badge {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 12px 20px;
+      text-align: center;
+    }
+    .response-badge .time { font-size: 1.3rem; font-weight: 700; color: var(--green); }
+    .response-badge .label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>💬 ParkEase Support</h1>
+  <p>We're here to help. Reach out to us anytime and we'll get back to you promptly.</p>
+</div>
+
+<div class="container">
+
+  <!-- Contact Cards -->
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📧</div>
+      <h3>Email Support</h3>
+      <p>For general inquiries and booking issues</p>
+      <a href="mailto:support@parkease.app">support@parkease.app</a>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🐛</div>
+      <h3>Report a Bug</h3>
+      <p>Found something broken? Let us know</p>
+      <a href="mailto:bugs@parkease.app">bugs@parkease.app</a>
+    </div>
+    <div class="contact-card">
+      <div class="icon">💳</div>
+      <h3>Payment Issues</h3>
+      <p>Refunds, failed payments, payout problems</p>
+      <a href="mailto:payments@parkease.app">payments@parkease.app</a>
+    </div>
+  </div>
+
+  <!-- Response Times -->
+  <div class="response-info">
+    <h3>⏱ Expected Response Times</h3>
+    <div class="response-badges">
+      <div class="response-badge">
+        <div class="time">&lt; 4 hrs</div>
+        <div class="label">Payment Issues</div>
+      </div>
+      <div class="response-badge">
+        <div class="time">&lt; 12 hrs</div>
+        <div class="label">Booking Support</div>
+      </div>
+      <div class="response-badge">
+        <div class="time">&lt; 24 hrs</div>
+        <div class="label">General Inquiries</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>How do I book a parking spot?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Open the app, tap "Search" to find nearby spots on the map. Select a spot, choose your date and time, and confirm your booking with payment. You'll receive a confirmation notification instantly.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>How do I list my parking spot?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Switch to "Owner" mode, go to "My Spots," and tap the "+" button. Fill in the spot details — location, photos, pricing, and vehicle types — then publish. Your spot will appear on the map for drivers to find.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>How do cancellations and refunds work?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Cancellations made 2+ hours before the booking start time get a full refund. Within 2 hours: 50% refund. No-shows are not refunded. If an owner cancels, you get a full refund. Refunds take 5–7 business days.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>When do Spot Owners get paid?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Owners earn 60% of each booking amount. Payouts are processed to your registered bank account. You can track your earnings in the "Earnings" tab of the app.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>Is my payment information secure?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Yes. All payments are processed by Razorpay, which is PCI-DSS compliant. ParkEase never stores your full card details. All data is encrypted in transit using TLS 1.2+.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>How do I delete my account?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Go to Profile → Settings → Delete Account. Your personal data will be removed within 30 days. You can also email privacy@parkease.app to request deletion.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+      <span>What if I have a dispute with another user?</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      <p>Contact support@parkease.app with your booking ID and a description of the issue. Our team will review the case and mediate a resolution within 48 hours.</p>
+    </div>
+  </div>
+
+  <p class="footer">ParkEase Technologies · Bangalore, India · © 2026 All Rights Reserved</p>
+</div>
+
+</body>
+</html>

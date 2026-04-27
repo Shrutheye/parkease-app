@@ -6,7 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../core/constants/firebase_constants.dart';
 import '../../../../shared/models/review_model.dart';
-import '../../../../main.dart' show kDemoMode;
+import '../../../../core/config/env.dart';
 
 class ProfileProvider extends ChangeNotifier {
   FirebaseFirestore get _firestore => FirebaseFirestore.instance;

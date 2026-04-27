@@ -90,6 +90,15 @@ class _SpotSearchPageState extends State<SpotSearchPage> {
       ),
     )).toSet();
 
+    final circles = spots.map((spot) => Circle(
+      circleId: CircleId(spot.id),
+      center: LatLng(spot.location.latitude, spot.location.longitude),
+      radius: 12, // Distinct green area 12 meter radius
+      fillColor: Colors.green.withValues(alpha: 0.3),
+      strokeColor: Colors.green,
+      strokeWidth: 2,
+    )).toSet();
+
     return Scaffold(
       body: Stack(
         children: [
@@ -100,6 +109,7 @@ class _SpotSearchPageState extends State<SpotSearchPage> {
               myLocationButtonEnabled: false,
               zoomControlsEnabled: false,
               markers: markers,
+              circles: circles,
               onMapCreated: (controller) => _controller.complete(controller),
               onCameraMove: (position) {
                 _lastKnownCameraCenter = position.target;

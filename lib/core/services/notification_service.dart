@@ -6,7 +6,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../constants/firebase_constants.dart';
-import '../../main.dart' show kDemoMode;
+import '../../core/config/env.dart';
 
 /// Background message handler
 @pragma('vm:entry-point')

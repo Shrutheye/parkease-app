@@ -15,8 +15,7 @@ import 'features/profile/presentation/providers/profile_provider.dart';
 import 'shared/providers/booking_provider.dart';
 import 'core/services/notification_service.dart';
 
-/// When true, the app runs without Firebase (placeholder credentials detected).
-bool kDemoMode = false;
+import 'core/config/env.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

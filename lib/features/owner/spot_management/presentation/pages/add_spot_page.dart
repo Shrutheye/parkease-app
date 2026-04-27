@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_sizes.dart';
@@ -37,6 +38,9 @@ class _AddSpotPageState extends State<AddSpotPage> {
   final List<String> _selectedVehicles = [];
   final List<String> _selectedAmenities = [];
   final List<File> _images = [];
+  
+  // Interactive Map Tagging
+  LatLng? _selectedLocation;
 
   final _picker = ImagePicker();
 
@@ -101,8 +105,8 @@ class _AddSpotPageState extends State<AddSpotPage> {
       description: _descriptionController.text.trim(),
       spotType: _selectedType.name,
       vehicleTypes: _selectedVehicles,
-      latitude: 12.9716, // Demo default for lat, later replaced by Map Pin
-      longitude: 77.5946, // Demo default for lng
+      latitude: _selectedLocation?.latitude ?? 12.9716, // Map exact pin or fallback
+      longitude: _selectedLocation?.longitude ?? 77.5946,
       address: SpotAddress(
         street: '${_streetController.text.trim()} ${_landmarkController.text.trim()}',
         city: _cityController.text.trim(),
@@ -255,6 +259,39 @@ class _AddSpotPageState extends State<AddSpotPage> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: AppSizes.p16),
+                      const Text('Pin on Map', style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+                      const SizedBox(height: AppSizes.p8),
+                      Container(
+                        height: 200,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: GoogleMap(
+                          initialCameraPosition: const CameraPosition(
+                            target: LatLng(12.9716, 77.5946), // Default Bangalore Center
+                            zoom: 12,
+                          ),
+                          myLocationEnabled: true,
+                          zoomControlsEnabled: true,
+                          onTap: (latLng) {
+                            setState(() {
+                              _selectedLocation = latLng;
+                            });
+                          },
+                          markers: _selectedLocation != null
+                              ? {
+                                  Marker(
+                                    markerId: const MarkerId('new_spot_pin'),
+                                    position: _selectedLocation!,
+                                    icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
+                                  )
+                                }
+                              : {},
+                        ),
                       ),
 
                       const SizedBox(height: AppSizes.p32),

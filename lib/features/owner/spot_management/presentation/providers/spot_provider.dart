@@ -8,7 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../../core/constants/firebase_constants.dart';
 import '../../../../../shared/models/parking_spot_model.dart';
-import '../../../../../main.dart' show kDemoMode;
+import '../../../../../core/config/env.dart';
 
 /// Provides logic for adding and fetching spots for an owner
 class SpotProvider extends ChangeNotifier {

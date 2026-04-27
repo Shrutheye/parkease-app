@@ -8,7 +8,7 @@ import '../../../../core/constants/firebase_constants.dart';
 import '../../../../core/enums/user_role.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../shared/models/user_model.dart';
-import '../../../../main.dart' show kDemoMode;
+import '../../../../core/config/env.dart';
 
 /// Authentication state provider using ChangeNotifier pattern.
 /// Supports demo mode when Firebase is not configured.

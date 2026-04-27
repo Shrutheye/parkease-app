@@ -5,7 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 import '../../../../../core/constants/firebase_constants.dart';
-import '../../../../../main.dart' show kDemoMode;
+import '../../core/config/env.dart';
 
 /// Manages Razorpay UI instantiation, Cloud Function invocation, and verifies signatures securely
 class PaymentProvider extends ChangeNotifier {

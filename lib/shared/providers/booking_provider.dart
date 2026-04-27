@@ -8,7 +8,7 @@ import '../../../core/constants/firebase_constants.dart';
 import '../../../core/enums/booking_status.dart';
 import '../models/booking_model.dart';
 import '../models/parking_spot_model.dart';
-import '../../../main.dart' show kDemoMode;
+import '../../core/config/env.dart';
 
 class BookingProvider extends ChangeNotifier {
   FirebaseFirestore get _firestore => FirebaseFirestore.instance;
